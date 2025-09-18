@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.env
+venv/
+
+# Application data
+uploads/
+processed/
+
+# Test data
+backend/test_data/
+backend/tests/
+backend/server.log
