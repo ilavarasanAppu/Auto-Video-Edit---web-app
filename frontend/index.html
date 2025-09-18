@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Video Editor</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        #status { margin-top: 1em; padding: 1em; border: 1px solid #ccc; border-radius: 5px; background-color: #f9f9f9; }
+        #status a { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Auto Video Editor</h1>
+    <form id="upload-form" enctype="multipart/form-data">
+        <label for="file_selection">Select video files:</label>
+        <!-- Note: webkitdirectory is non-standard, using 'multiple' is more compatible -->
+        <input type="file" id="file_selection" name="files" multiple accept="video/*">
+        <br><br>
+        <input type="submit" value="Upload and Edit">
+    </form>
+
+    <div id="status">
+        <p>Please select your files and click "Upload and Edit".</p>
+    </div>
+
+    <script>
+        const form = document.getElementById('upload-form');
+        const statusDiv = document.getElementById('status');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            statusDiv.innerHTML = '<p>Uploading and processing... This may take a moment.</p>';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    statusDiv.innerHTML = `
+                        <p>${result.message}</p>
+                        <a href="${result.download_url}" download>Download Processed Video</a>
+                    `;
+                } else {
+                    statusDiv.innerHTML = `<p>Error: ${result.error}</p>`;
+                }
+            } catch (error) {
+                console.error('An error occurred:', error);
+                statusDiv.innerHTML = '<p>An unexpected error occurred. Please check the console.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
