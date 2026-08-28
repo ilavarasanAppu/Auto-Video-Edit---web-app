@@ -1,0 +1,40 @@
+{
+  "platform_templates": [
+    {
+      "id": "tiktok_viral",
+      "platform": "tiktok",
+      "name": "TikTok / Reels Viral Fast-Cut",
+      "aspect_ratio": "9:16",
+      "target_fps": 60,
+      "pacing_multiplier": 0.6,
+      "hook_duration_seconds": 3.0,
+      "enable_karaoke_captions": true,
+      "sound_effects": ["whoosh", "pop", "riser"],
+      "color_grade": "high_contrast_punch",
+      "audio_ducking_speech_threshold": -6.0
+    },
+    {
+      "id": "youtube_longform",
+      "platform": "youtube",
+      "name": "YouTube Longform Narrative",
+      "aspect_ratio": "16:9",
+      "target_fps": 24,
+      "pacing_multiplier": 1.0,
+      "hook_duration_seconds": 15.0,
+      "enable_karaoke_captions": false,
+      "enable_lower_thirds": true,
+      "color_grade": "teal_orange_cine",
+      "target_lufs": -14.0
+    },
+    {
+      "id": "cinematic_docu",
+      "platform": "documentary",
+      "name": "Cinematic Documentary Master",
+      "aspect_ratio": "16:9",
+      "target_fps": 24,
+      "pacing_multiplier": 1.5,
+      "color_grade": "vintage_35mm",
+      "target_lufs": -23.0
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+# ============================================================
+# ANTIGRAVITY — Core Dependencies
+# ============================================================
+
+# Web Framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+python-multipart==0.0.9
+websockets==12.0
+aiofiles==24.1.0
+
+# Video/Audio Processing
+ffmpeg-python==0.2.0
+pydub==0.25.1
+librosa==0.10.2
+soundfile==0.12.1
+
+# Computer Vision & ML
+opencv-python-headless==4.10.0.84
+onnxruntime==1.19.0
+numpy==1.26.4
+Pillow==10.4.0
+scikit-image==0.24.0
+
+# AI Models (optional — install based on performance profile)
+# openai-whisper==20231117
+# ultralytics==8.2.0
+# transformers==4.44.0
+# sentence-transformers==3.0.0
+# torch==2.4.0
+
+# NLP / Sentiment
+vaderSentiment==3.3.2
+
+# Database
+sqlalchemy==2.0.32
+
+# Configuration
+pyyaml==6.0.2
+python-dotenv==1.0.1
+
+# Utilities
+tqdm==4.66.5
+rich==13.7.1
+watchdog==4.0.2
+imagehash==4.3.1
+httpx==0.27.0
+
+# Testing
+pytest==8.3.2
+pytest-asyncio==0.23.8
+httpx==0.27.0
+
+# Task Queue (optional - for production)
+# celery==5.4.0
+# redis==5.0.8
+
+# Vector DB (optional)
+# chromadb==0.5.0

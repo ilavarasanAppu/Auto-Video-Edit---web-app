@@ -1,0 +1,39 @@
+{
+  "transitions": [
+    {
+      "id": "crossfade",
+      "name": "Smooth Crossfade",
+      "ffmpeg_filter": "xfade=transition=fade",
+      "duration": 0.4,
+      "best_for": "Dialogue, ambient scenes, and standard pacing"
+    },
+    {
+      "id": "whip_pan_right",
+      "name": "Dynamic Whip Pan (Right)",
+      "ffmpeg_filter": "xfade=transition=wiperight",
+      "duration": 0.3,
+      "best_for": "High energy action, vlogs, travel transitions"
+    },
+    {
+      "id": "zoom_punch",
+      "name": "Zoom Punch In",
+      "ffmpeg_filter": "xfade=transition=zoomin",
+      "duration": 0.35,
+      "best_for": "Beat drops, punchlines, dramatic scene changes"
+    },
+    {
+      "id": "flash_white",
+      "name": "Film Flash White",
+      "ffmpeg_filter": "xfade=transition=whitecast",
+      "duration": 0.25,
+      "best_for": "Dream sequences, memories, energetic beat cuts"
+    },
+    {
+      "id": "hard_cut",
+      "name": "Standard Jump / Hard Cut",
+      "ffmpeg_filter": "cut",
+      "duration": 0.0,
+      "best_for": "Talking heads, fast pacing, dialogue exchanges"
+    }
+  ]
+}

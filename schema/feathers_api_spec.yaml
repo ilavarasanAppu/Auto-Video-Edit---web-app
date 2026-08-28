@@ -1,0 +1,149 @@
+openapi: 3.1.0
+info:
+  title: Antigravity AI Autonomous Video Editor API
+  description: Autonomous video editing API & AI Agent action triggers for low-end device compatibility and studio-grade outputs.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local Antigravity Engine
+paths:
+  /system/status:
+    get:
+      summary: Inspect system and AI model status
+      operationId: checkSystemStatus
+      responses:
+        '200':
+          description: Diagnostic report of libraries, hardware, and model readiness.
+
+  /system/assign-model-path:
+    post:
+      summary: Assign existing model file path on user disk
+      operationId: assignModelPath
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model_id, file_path]
+              properties:
+                model_id:
+                  type: string
+                  enum: [whisper_tiny, whisper_base, yolov8n, blip_caption, distilbert_sentiment]
+                file_path:
+                  type: string
+                  example: "C:/Models/yolov8n.pt"
+
+  /system/download-model:
+    post:
+      summary: Trigger background model download
+      operationId: downloadModel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model_id]
+              properties:
+                model_id:
+                  type: string
+
+  /projects:
+    get:
+      summary: List all video projects
+      operationId: listProjects
+    post:
+      summary: Create a new video editing project
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                  example: "Summer Travel Vlog"
+                platform:
+                  type: string
+                  enum: [youtube, tiktok, instagram_post, documentary]
+                  default: "youtube"
+                description:
+                  type: string
+
+  /analyze:
+    post:
+      summary: Start AI scene analysis and transcription
+      operationId: analyzeVideo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [project_id]
+              properties:
+                project_id:
+                  type: string
+                file_path:
+                  type: string
+
+  /edit/auto:
+    post:
+      summary: Autonomously edit video (EDL generation)
+      operationId: autoEditVideo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [project_id]
+              properties:
+                project_id:
+                  type: string
+                platform:
+                  type: string
+                  enum: [youtube, tiktok, instagram_post, documentary]
+                style:
+                  type: string
+                  enum: [energetic, balanced, cinematic, minimal]
+
+  /export:
+    post:
+      summary: Render and export video master
+      operationId: exportVideo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [project_id]
+              properties:
+                project_id:
+                  type: string
+                platform:
+                  type: string
+                  enum: [youtube, youtube_4k, tiktok, instagram_post, documentary]
+
+  /ai/chat:
+    post:
+      summary: Chat with AI Director Assistant
+      operationId: chatAIDirector
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message:
+                  type: string
+                  example: "Cut silence and make it 45 seconds long"
+                project_id:
+                  type: string

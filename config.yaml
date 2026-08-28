@@ -1,0 +1,152 @@
+# ============================================================
+# ANTIGRAVITY — AI-Powered Autonomous Video Editor
+# Master Configuration File
+# ============================================================
+
+system:
+  app_name: "Antigravity"
+  version: "1.0.0"
+  mode: "auto"                    # auto / guided / pro
+  performance_profile: "low_end"  # low_end / mid / high
+  temp_dir: "./temp"
+  output_dir: "./output"
+  max_memory_gb: 4
+  max_threads: 4
+  log_level: "INFO"               # DEBUG / INFO / WARNING / ERROR
+  log_file: "./logs/antigravity.log"
+  database: "sqlite:///./data/antigravity.db"
+  mock_mode: true                 # Use simulated AI responses (no model downloads needed)
+
+ai:
+  local_priority: true
+  mock_mode: true                 # Override for AI-specific mock mode
+  
+  models:
+    whisper:
+      size: "tiny"                # tiny (39MB) / base (74MB) / small (466MB) / medium (1.5GB) / large (3GB)
+      language: "auto"
+      device: "cpu"               # cpu / cuda / auto
+      compute_type: "int8"
+      
+    yolo:
+      model: "yolov8n"            # yolov8n (6MB) / yolov8s / yolov8m
+      confidence: 0.5
+      iou_threshold: 0.45
+      device: "cpu"
+      
+    scene_detection:
+      threshold: 0.6
+      min_scene_length: 1.0       # seconds
+      method: "content_aware"     # content_aware / threshold / transnetv2
+      
+    blip:
+      model: "Salesforce/blip-image-captioning-base"
+      device: "cpu"
+      
+    sentiment:
+      model: "distilbert-base-uncased-finetuned-sst-2-english"
+      device: "cpu"
+  
+  cloud:
+    enabled: false
+    provider: "openai"            # openai / anthropic / replicate / groq
+    api_key: ""
+    fallback_on_local_fail: true
+    cache_responses: true
+    max_retries: 3
+
+editing:
+  defaults:
+    platform: "youtube"           # youtube / tiktok / instagram / documentary
+    resolution: "1080p"           # 720p / 1080p / 1440p / 4k
+    fps: 30
+    aspect_ratio: "16:9"          # 16:9 / 9:16 / 4:5 / 1:1
+    
+  pacing:
+    base_duration: 3.0            # seconds
+    platform_multipliers:
+      tiktok: 0.6
+      reels: 0.6
+      youtube: 1.0
+      documentary: 1.5
+    
+  auto_settings:
+    remove_silence: true
+    silence_threshold_db: -40
+    silence_min_duration: 0.4     # seconds
+    min_clip_duration: 2.0        # seconds
+    add_b_roll: true
+    auto_color: true
+    auto_music: false
+    j_cut_offset: 0.5             # seconds (audio leads video)
+    l_cut_offset: 0.5             # seconds (video leads audio)
+    
+  transitions:
+    default_type: "crossfade"     # crossfade / cut / whip_pan / zoom / slide
+    default_duration: 0.4         # seconds
+    easing: "ease_in_out"
+    
+  export:
+    formats: ["mp4", "mov"]
+    codecs:
+      h264: "libx264"
+      h265: "libx265"
+      prores: "prores_ks"
+      vp9: "libvpx-vp9"
+    hardware_accel: "auto"        # auto / nvenc / amf / qsv / none
+    audio_codec: "aac"
+    audio_bitrate: "192k"
+    
+  platform_presets:
+    youtube:
+      resolution: "1920x1080"
+      fps: 24
+      aspect_ratio: "16:9"
+      bitrate: "10M"
+      audio_lufs: -14
+    tiktok:
+      resolution: "1080x1920"
+      fps: 60
+      aspect_ratio: "9:16"
+      bitrate: "8M"
+      audio_lufs: -14
+    instagram:
+      resolution: "1080x1350"
+      fps: 30
+      aspect_ratio: "4:5"
+      bitrate: "8M"
+      audio_lufs: -14
+    documentary:
+      resolution: "3840x2160"
+      fps: 24
+      aspect_ratio: "16:9"
+      bitrate: "50M"
+      audio_lufs: -23
+
+proxy:
+  enabled: true
+  resolution: "854x480"           # 480p proxies
+  codec: "libx264"
+  preset: "ultrafast"
+  crf: 28
+
+plugins:
+  after_effects:
+    enabled: false
+    path: ""
+    jsx_template_dir: "./templates/ae_scripts"
+  davinci_resolve:
+    enabled: false
+    path: ""
+  blender:
+    enabled: false
+    path: ""
+
+ui:
+  theme: "dark"                   # dark / light
+  language: "en"
+  auto_save: true
+  auto_save_interval: 300         # seconds
+  show_waveforms: true
+  timeline_zoom_default: 1.0
+  preview_quality: "proxy"        # proxy / half / full

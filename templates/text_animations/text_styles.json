@@ -1,0 +1,52 @@
+{
+  "presets": [
+    {
+      "id": "fade_slide_up",
+      "name": "Cinematic Slide Up",
+      "description": "Smooth vertical slide up with subtle fade in",
+      "font": "Montserrat Bold",
+      "font_size": 48,
+      "color": "#FFFFFF",
+      "stroke": 2,
+      "stroke_color": "#000000",
+      "animation": "slide_up_fade",
+      "duration": 3.0,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "id": "karaoke_pop",
+      "name": "Karaoke Word Highlight",
+      "description": "TikTok style animated word-by-word highlight with energetic scale bounce",
+      "font": "Outfit ExtraBold",
+      "font_size": 56,
+      "color": "#FFE600",
+      "active_color": "#00FFCC",
+      "stroke": 3,
+      "animation": "pop_in_highlight",
+      "duration": 1.5
+    },
+    {
+      "id": "minimal_lower_third",
+      "name": "Clean Glass Lower Third",
+      "description": "Semi-transparent backdrop with speaker name and title",
+      "font": "Inter Medium",
+      "font_size": 32,
+      "color": "#FFFFFF",
+      "bg_color": "rgba(15, 23, 42, 0.75)",
+      "position": "lower_third",
+      "animation": "slide_in_left",
+      "duration": 4.0
+    },
+    {
+      "id": "glitch_title",
+      "name": "Cyberpunk Glitch Reveal",
+      "description": "RGB split and digital glitch text reveal for high-energy intros",
+      "font": "Bebas Neue",
+      "font_size": 72,
+      "color": "#FF0055",
+      "accent_color": "#00E5FF",
+      "animation": "glitch_rgb_split",
+      "duration": 2.5
+    }
+  ]
+}
